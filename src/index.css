@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes mechanical-wave-rotate {
+  from {
+    --wave-angle: 0deg;
+  }
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes subtle-pulse-glow {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --canvas-bg: #060C18;
+  --surface-primary: #0B1426;
+  --surface-elevated: #101C34;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-electric: #38BDF8;
+  --accent-blue: #2563EB;
+  --accent-violet: #818CF8;
+  --accent-gold: #F59E0B;
+}
+
+html, body, #root {
+  min-height: 100%;
+  background-color: var(--canvas-bg);
+  font-family: var(--font-sans);
+}
+
+/* Elegant animated mechanical light-wave border for question cards (compositor-friendly 60fps) */
+.wave-card-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  overflow: hidden;
+  background: rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 0 24px rgba(56, 189, 248, 0.16),
+    0 0 42px rgba(129, 140, 248, 0.12),
+    0 18px 50px rgba(2, 6, 23, 0.72);
+}
+
+.wave-card-frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  min-width: 1200px;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(37, 99, 235, 0.25) 0deg,
+    #38bdf8 52deg,
+    #22d3ee 96deg,
+    rgba(129, 140, 248, 0.25) 148deg,
+    #818cf8 205deg,
+    #f59e0b 268deg,
+    rgba(251, 191, 36, 0.25) 318deg,
+    rgba(37, 99, 235, 0.25) 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: wave-spin 9s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes wave-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.wave-card-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2px);
+  background: linear-gradient(165deg, #0D172B 0%, #091122 100%);
+}
+
+/* Subtle secondary animated frame for cover illustration and results score card */
+.wave-gold-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  overflow: hidden;
+  background: rgba(245, 158, 11, 0.25);
+  box-shadow:
+    0 0 28px rgba(56, 189, 248, 0.14),
+    0 0 36px rgba(245, 158, 11, 0.12),
+    0 24px 70px rgba(2, 6, 23, 0.72);
+}
+
+.wave-gold-frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  min-width: 1800px;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(245, 158, 11, 0.24) 0deg,
+    #fbbf24 68deg,
+    rgba(56, 189, 248, 0.28) 150deg,
+    #38bdf8 220deg,
+    rgba(129, 140, 248, 0.36) 295deg,
+    rgba(245, 158, 11, 0.24) 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: wave-spin 12s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wave-gold-frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle geometric background grid (clean academic blueprint vibe) */
+.academic-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 36%),
+    radial-gradient(circle at 52% 92%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Custom slim scrollbars for comfortable reading areas on desktop & IFP */
+.reading-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.reading-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 9999px;
+}
+.reading-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+}
+.reading-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-card-frame,
+  .wave-card-frame::before,
+  .wave-gold-frame,
+  .wave-gold-frame::before {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
